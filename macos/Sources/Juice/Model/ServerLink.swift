@@ -54,6 +54,8 @@ final class ServerLink: ObservableObject {
         key = await ServerKey.read()
         hasKey = key != nil
         restart()
+        // the launch refresh usually finishes before the Keychain answers, so send what it read now
+        if key != nil, base() != nil, let store, !store.readings.isEmpty { await send() }
     }
 
     func setKey(_ k: String) async -> Bool {

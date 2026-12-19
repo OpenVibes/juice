@@ -997,11 +997,17 @@ def read_antigravity(binary: Optional[str], home: str) -> Dict[str, Any]:
             installed=True,
         )
 
+    env = child_env(home)
+    # agy keeps a sign-in made over SSH in a file and otherwise looks in the desktop keyring; it picks the place
+    # by whether SSH_* is set. A service has neither, so point it at the file when there is one.
+    if sys.platform.startswith("linux") and os.path.isfile(os.path.join(agy_dir, "antigravity-oauth-token-unified")) \
+            and not any(env.get(v) for v in ("SSH_TTY", "SSH_CONNECTION", "SSH_CLIENT")):
+        env["SSH_CONNECTION"] = "127.0.0.1 0 127.0.0.1 0"
     rc, stdout, stderr, timed_out, launch_err = run_process(
         [binary, "usage", "--json"],
         input_text="",
         timeout=30.0,
-        env=child_env(home),
+        env=env,
     )
     account = _agy_account(home)
     if launch_err:
