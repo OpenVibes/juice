@@ -41,6 +41,12 @@ struct ShelfView: View {
     @State private var touching = false
     @State private var fast = true
     @State private var lastBusy: Double = 0
+    /// In the background a calm shelf stops drawing; any change in the store wakes it for a few seconds.
+    @State private var sleeping = false
+    @State private var wokeAt: Double = 0
+
+    /// Calm shelves idle at 15 fps, and stop drawing while Juice is in the background.
+    @Environment(\.controlActiveState) private var activeState
 
     var body: some View {
         GeometryReader { geo in
@@ -51,13 +57,16 @@ struct ShelfView: View {
                 if let t = fixedTime {
                     shelf(size: geo.size, time: t)
                 } else {
-                    TimelineView(.animation(minimumInterval: fast ? 1.0 / 60 : 1.0 / 24)) { ctx in
+                    TimelineView(.animation(minimumInterval: fast ? 1.0 / 60 : 1.0 / 15, paused: sleeping && !fast)) { ctx in
                         shelf(size: geo.size, time: ctx.date.timeIntervalSinceReferenceDate - appEpoch)
                     }
                 }
                 RightClickLayer { p in menu(at: p) }
             }
             .frame(width: geo.size.width, height: geo.size.height)
+            .onReceive(store.objectWillChange) { _ in wake() }
+            .onChange(of: activeState) { _, _ in wake() }
+            .onHover { _ in wake() }
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0, coordinateSpace: .local)
@@ -153,11 +162,20 @@ struct ShelfView: View {
         physics.advance(to: time)
     }
 
-    /// 60 fps while something moves, 24 fps when the shelf is calm (waves and bubbles only).
+    /// 60 fps while something moves, 15 fps (8 in the background) when the shelf is calm (waves and bubbles only).
     private func pace(time: Double) {
         if physics.isBusy { lastBusy = time }
         let wantFast = time - lastBusy < 0.7
         if wantFast != fast { DispatchQueue.main.async { fast = wantFast } }
+        if !sleeping && activeState == .inactive && !physics.isBusy
+            && time - lastBusy > 2 && time - wokeAt > 3 {
+            DispatchQueue.main.async { sleeping = true }
+        }
+    }
+
+    private func wake() {
+        wokeAt = Date().timeIntervalSinceReferenceDate - appEpoch
+        if sleeping { sleeping = false }
     }
 
     private func handle(_ outcome: ShelfPhysics.Outcome) {

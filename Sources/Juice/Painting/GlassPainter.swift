@@ -61,7 +61,8 @@ enum GlassPainter {
         let H = GlassGeo.H, baseT = GlassGeo.baseT
         let frosted = f.state == .error
         let empty = f.state == .empty
-        let hasLiquid = !empty && f.level > 0.004 && f.state != .loading
+        // a glass that was never read shows no juice: a made-up level would look like a real one
+        let hasLiquid = !empty && !frosted && f.level > 0.004 && f.state != .loading
 
         // 0. faint body of the glass
         g.fill(GlassGeo.outerPath, with: .linearGradient(
