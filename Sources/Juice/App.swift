@@ -6,7 +6,7 @@ import Combine
 enum AppModel {
     static let store: JuiceStore = {
         let env = ProcessInfo.processInfo.environment
-        return JuiceStore(demo: env["JUICE_DEMO"] == "1")
+        return JuiceStore(demo: env["JUICE_DEMO"] == "1" || env["JUICE_DEMO"] == "film")
     }()
     static var openMain: (() -> Void)?
 }

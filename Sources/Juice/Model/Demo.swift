@@ -1,14 +1,18 @@
 import Foundation
 
 /// Made-up providers and readings for JUICE_DEMO=1 (snapshots, screenshots). No subprocesses, no network.
+/// JUICE_DEMO=film: five glasses that all read fine (no "can't read" or missing glass), for the launch film.
 enum Demo {
+    static var film: Bool { ProcessInfo.processInfo.environment["JUICE_DEMO"] == "film" }
+
     static var providers: [ProviderConfig] {
         var local = ProviderConfig(id: "custom-local", kind: .custom, name: "Local LLM", color1: JColor(hex: "#FF6F91"),
                                    garnish: .cherry, binaryName: "llm-local")
         local.usageCommand = "llm-local usage --json"
         let pocket = ProviderConfig(id: "custom-pocket", kind: .custom, name: "Pocket CLI", color1: JColor(hex: "#F2C94C"),
                                     garnish: .lemonWedge, binaryName: "pocket")
-        return [.defaults(kind: .claude), .defaults(kind: .codex), .defaults(kind: .gemini), .defaults(kind: .antigravity), local, pocket]
+        return film ? [.defaults(kind: .claude), .defaults(kind: .codex), .defaults(kind: .gemini), .defaults(kind: .antigravity), local]
+                    : [.defaults(kind: .claude), .defaults(kind: .codex), .defaults(kind: .gemini), .defaults(kind: .antigravity), local, pocket]
     }
 
     static var detections: [String: Detection] {
@@ -45,7 +49,13 @@ enum Demo {
 
         var agy = ProviderReading()
         agy.error = "agy usage: not signed in (run agy login)"
-        agy.needsCommand = true; agy.source = "none"
+        agy.source = "agy usage"
+        if film {
+            agy = ProviderReading()
+            agy.windows = [w("gemini-weekly", "Gemini · Week", used: 36, in: 2 * 86400 + 7 * 3600, mins: 10080),
+                           w("3p-weekly", "Claude & GPT · Week", used: 48, in: 4 * 86400, mins: 10080)]
+            agy.source = "agy usage"; agy.fetchedAt = now.addingTimeInterval(-120)
+        }
 
         var local = ProviderReading()
         local.windows = [UsageWindow(id: "usage", title: "Today", usedPercent: 9, resetsAt: now.addingTimeInterval(9 * 3600), windowMinutes: nil)]

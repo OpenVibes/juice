@@ -13,9 +13,9 @@ if args.first == "--probe" {
     exit(0)
 }
 
-if ProcessInfo.processInfo.environment["JUICE_SNAPSHOT"] != nil {
+if ProcessInfo.processInfo.environment["JUICE_SNAPSHOT"] != nil || ProcessInfo.processInfo.environment["JUICE_RECORD"] != nil {
     MainActor.assumeIsolated {
-        _ = SnapshotRunner.runIfRequested()
+        _ = Recorder.runIfRequested() || SnapshotRunner.runIfRequested()
     }
     exit(0)
 }

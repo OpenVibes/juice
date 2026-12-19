@@ -147,3 +147,9 @@ Sources/Juice/
 ```
 
 MIT licence.
+
+### Film footage
+
+`JUICE_DEMO=film JUICE_RECORD=/out/dir JUICE_RECORD_SCRIPT=takes.txt Juice` renders the real shelf frame by frame
+at 60 fps while playing a script of cues (`<seconds> slosh|select|drag|fling|shake|set|pour|swap|label|accounts …`,
+documented in `Sources/Juice/Recorder.swift`). `JUICE_DEMO=film` is a five-glass demo shelf where every glass reads.

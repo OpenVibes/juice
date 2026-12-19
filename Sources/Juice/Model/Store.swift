@@ -156,6 +156,18 @@ final class JuiceStore: ObservableObject {
         if manual && reading.error == nil { shelfEvents.append(.refreshed(id)) }
     }
 
+    /// Film/test hook (demo mode only): every window of this provider gets `percentLeft`.
+    func debugSetLevel(_ id: String, percentLeft: Double) {
+        guard demo, var r = readings[id] else { return }
+        let used = max(0, min(100, 100 - percentLeft))
+        for i in r.windows.indices { r.windows[i].usedPercent = used }
+        r.error = nil
+        r.limitReached = used >= 100
+        r.fetchedAt = Date()
+        readings[id] = r
+        lastGood[id] = r
+    }
+
     private func apply(_ id: String, reading: ProviderReading) {
         let old = display(for: id)
         readings[id] = reading
