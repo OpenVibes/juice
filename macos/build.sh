@@ -22,16 +22,16 @@ else
   BIN="$(swift build -c release --show-bin-path)/Juice"
 fi
 
-if [ ! -f brand/AppIcon.icns ]; then
+if [ ! -f ../brand/AppIcon.icns ]; then
   echo "▸ drawing the icon"
-  swift brand/make-icon.swift
+  swift ../brand/make-icon.swift
 fi
 
 echo "▸ assembling $APP"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Juice"
-cp brand/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+cp ../brand/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

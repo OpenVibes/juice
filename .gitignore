@@ -3,3 +3,15 @@ dist/
 *.xcodeproj
 .DS_Store
 brand/AppIcon.iconset/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.shots/
+server/.env
+android/keystore/
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/dist/
