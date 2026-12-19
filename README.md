@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://openvibes.github.io/juice/"><strong>Website</strong></a> ·
+  <a href="https://juice.servewell.site/"><strong>Website</strong></a> ·
   <a href="https://github.com/OpenVibes/juice/releases/latest">Download</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#how-each-cli-is-read">How readers work</a> ·
