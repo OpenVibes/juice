@@ -314,6 +314,34 @@ enum AntigravityReader {
     /// `agy usage --json` prints `command.data.groups[].buckets[]`, each with `window` ("weekly" | "5h"),
     /// `remaining_fraction` (0-1), `reset_time` (ISO) and `disabled` (a 5-hour limit that doesn't apply right now).
     static func read(binary: String?) async -> ProviderReading {
+        var r = await readUsage(binary: binary)
+        // agy has no account command; each run logs the signed-in email, so read it after `agy usage` ran.
+        r.account = account()
+        return r
+    }
+
+    /// The email in agy's newest log line `applyAuthResult: email=…` (~/.gemini/antigravity-cli/log).
+    static func account() -> String? {
+        let dir = Paths.home + "/.gemini/antigravity-cli/log"
+        let fm = FileManager.default
+        guard let names = try? fm.contentsOfDirectory(atPath: dir) else { return nil }
+        let files: [(String, Date)] = names.filter { $0.hasSuffix(".log") }.compactMap { n in
+            let path = dir + "/" + n
+            guard let d = (try? fm.attributesOfItem(atPath: path))?[.modificationDate] as? Date else { return nil }
+            return (path, d)
+        }.sorted { $0.1 > $1.1 }
+        for (path, _) in files.prefix(8) {
+            guard let d = fm.contents(atPath: path), let text = String(data: d, encoding: .utf8) else { continue }
+            for line in text.split(separator: "\n").reversed() {
+                guard let r = line.range(of: "applyAuthResult: email=") else { continue }
+                let email = line[r.upperBound...].prefix { $0 != "," && !$0.isWhitespace }
+                if email.contains("@") { return String(email) }
+            }
+        }
+        return nil
+    }
+
+    private static func readUsage(binary: String?) async -> ProviderReading {
         guard let agy = binary else {
             return Readers.errorReading("agy wasn't found. Set its path in this provider's settings.", source: "agy usage")
         }
