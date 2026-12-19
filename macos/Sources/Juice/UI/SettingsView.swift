@@ -111,11 +111,67 @@ struct GeneralSettings: View {
                 Toggle("When a glass drops below 20%", isOn: $store.config.notifyLow)
             } header: { Text("Notifications") }
 
+            ServerSettingsSection(store: store, link: store.server)
+
             Section {
                 Button("Reset juice colours to the defaults") { store.resetColours() }
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+/// Settings → General → Juice server.
+struct ServerSettingsSection: View {
+    @ObservedObject var store: JuiceStore
+    @ObservedObject var link: ServerLink
+    @State private var keyText = ""
+    @State private var keyNote: String?
+
+    var body: some View {
+        Section {
+            Toggle("Send readings to a Juice server", isOn: $store.config.serverEnabled)
+            TextField("Server", text: $store.config.serverURL, prompt: Text("http://100.64.0.1:8980"))
+                .textFieldStyle(.roundedBorder)
+                .disabled(!store.config.serverEnabled)
+            TextField("This computer's name", text: $store.config.serverComputerName, prompt: Text("This Mac"))
+                .textFieldStyle(.roundedBorder)
+                .disabled(!store.config.serverEnabled)
+            HStack {
+                SecureField("Key", text: $keyText, prompt: Text(link.hasKey ? "Saved in the Keychain" : "juk_…"))
+                    .textFieldStyle(.roundedBorder)
+                Button("Save") {
+                    let k = keyText
+                    Task {
+                        let ok = await link.setKey(k)
+                        keyNote = ok ? "Key saved." : "Couldn't save the key."
+                        if ok { keyText = ""; await link.send() }
+                    }
+                }
+                .disabled(keyText.trimmingCharacters(in: .whitespaces).isEmpty)
+                if link.hasKey {
+                    Button("Remove") { Task { await link.removeKey(); keyNote = nil } }
+                }
+            }
+            .disabled(!store.config.serverEnabled)
+            if store.config.serverEnabled {
+                Text(statusLine)
+                    .font(.system(size: 11))
+                    .foregroundStyle(link.status == nil ? Color.secondary : Color.orange)
+            }
+        } header: { Text("Juice server") } footer: {
+            Text("Make a reporter key in the server's web app under Settings → Keys. The phone and the web app then show this Mac's glasses, and a refresh there reads this Mac too.")
+                .font(.system(size: 11)).foregroundStyle(.secondary)
+        }
+    }
+
+    private var statusLine: String {
+        if let s = link.status { return s }
+        if let d = link.lastSent {
+            let f = RelativeDateTimeFormatter(); f.unitsStyle = .full
+            return "Sent " + f.localizedString(for: d, relativeTo: Date()) + (keyNote.map { " · \($0)" } ?? "")
+        }
+        return keyNote ?? "Not sent yet."
     }
 }
 
@@ -451,7 +507,7 @@ struct AboutSettings: View {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable().frame(width: 112, height: 112)
             Text("Juice").font(.system(size: 30, weight: .bold, design: .rounded))
-            Text("Version 0.1.0").font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary)
+            Text("Version \(JuiceInfo.version)").font(.system(size: 12, design: .monospaced)).foregroundStyle(.secondary)
             Text("Every limit, by the glass.")
                 .font(.system(size: 15, weight: .semibold, design: .rounded)).foregroundStyle(JColor.grapefruit.color)
             Text("Juice reads your CLIs' own logins on this Mac and only talks to their providers' usage endpoints.")

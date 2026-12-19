@@ -23,6 +23,7 @@ final class JuiceStore: ObservableObject {
     @Published var addingProvider = false
 
     let demo: Bool
+    let server = ServerLink()
     /// Pour / swap events for the shelf physics (drained every frame).
     var shelfEvents: [ShelfEvent] = []
     private var timerTask: Task<Void, Never>?
@@ -50,6 +51,7 @@ final class JuiceStore: ObservableObject {
 
     func start() {
         guard !demo else { return }
+        server.attach(self)
         Task { await refreshAll(reason: "launch") }
         restartTimer()
         let nc = NSWorkspace.shared.notificationCenter
@@ -87,6 +89,11 @@ final class JuiceStore: ObservableObject {
         scheduleSave()
         if old.refreshMinutes != config.refreshMinutes { restartTimer() }
         if old.launchAtLogin != config.launchAtLogin { applyLaunchAtLogin() }
+        if old.serverEnabled != config.serverEnabled || old.serverURL != config.serverURL
+            || old.serverComputerName != config.serverComputerName {
+            server.restart()
+            if config.serverEnabled { Task { await server.send() } }
+        }
         // Dock / menu bar: at least one stays on.
         if !config.showInDock && !config.showInMenuBar {
             if old.showInDock { config.showInMenuBar = true } else { config.showInDock = true }
@@ -131,6 +138,7 @@ final class JuiceStore: ObservableObject {
             for id in ids { group.addTask { @MainActor in await self.refresh(id) } }
         }
         lastRefreshAll = Date()
+        await server.send()
     }
 
     func refreshNow() { Task { await refreshAll(reason: "manual") } }

@@ -93,7 +93,7 @@ enum CodexReader {
         if let e = child.launchError { return .failure(Failure(message: e)) }
         defer { child.terminateNow() }
         let reqs = [
-            #"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"juice","version":"0.1.0"}}}"#,
+            #"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"juice","version":"0.2.0"}}}"#,
             #"{"jsonrpc":"2.0","method":"initialized"}"#,
             #"{"jsonrpc":"2.0","id":2,"method":"account/rateLimits/read"}"#,
             #"{"jsonrpc":"2.0","id":3,"method":"account/read","params":{"refreshToken":false}}"#,
@@ -292,7 +292,7 @@ enum GeminiReader {
         req.httpMethod = "POST"
         req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("Juice/0.1.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("Juice/\(JuiceInfo.version)", forHTTPHeaderField: "User-Agent")
         req.httpBody = try? JSONSerialization.data(withJSONObject: body)
         do {
             let (data, resp) = try await URLSession.shared.data(for: req)

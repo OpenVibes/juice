@@ -220,6 +220,10 @@ struct JuiceConfig: Codable, Equatable {
     var notifyEmpty: Bool = true
     var notifyRefilled: Bool = true
     var notifyLow: Bool = false
+    /// Send readings to a Juice server (the key lives in the Keychain, see ServerLink).
+    var serverEnabled: Bool = false
+    var serverURL: String = ""
+    var serverComputerName: String = "This Mac"
     var providers: [ProviderConfig] = ProviderConfig.builtinSet
 
     init() {}
@@ -227,6 +231,7 @@ struct JuiceConfig: Codable, Equatable {
     enum CodingKeys: String, CodingKey {
         case version, refreshMinutes, emptyText, showAccounts, showMissing, showMainWindowAtLaunch
         case showInDock, showInMenuBar, launchAtLogin, sounds, notifyEmpty, notifyRefilled, notifyLow, providers
+        case serverEnabled, serverURL, serverComputerName
     }
 
     init(from decoder: Decoder) throws {
@@ -245,6 +250,9 @@ struct JuiceConfig: Codable, Equatable {
         notifyEmpty = try c.decodeIfPresent(Bool.self, forKey: .notifyEmpty) ?? d.notifyEmpty
         notifyRefilled = try c.decodeIfPresent(Bool.self, forKey: .notifyRefilled) ?? d.notifyRefilled
         notifyLow = try c.decodeIfPresent(Bool.self, forKey: .notifyLow) ?? d.notifyLow
+        serverEnabled = try c.decodeIfPresent(Bool.self, forKey: .serverEnabled) ?? d.serverEnabled
+        serverURL = try c.decodeIfPresent(String.self, forKey: .serverURL) ?? d.serverURL
+        serverComputerName = try c.decodeIfPresent(String.self, forKey: .serverComputerName) ?? d.serverComputerName
         var provs = try c.decodeIfPresent([ProviderConfig].self, forKey: .providers) ?? d.providers
         // A new built-in provider added in a later version shows up at the end.
         for b in ProviderConfig.builtinSet where !provs.contains(where: { $0.id == b.id }) { provs.append(b) }
