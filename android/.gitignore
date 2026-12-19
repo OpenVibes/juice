@@ -1,0 +1,10 @@
+.gradle/
+.gradle-home/
+.android/
+.kotlin/
+.tmp/
+build/
+app/build/
+dist/
+keystore/
+local.properties

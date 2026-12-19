@@ -1,155 +1,238 @@
-# Juice
+<p align="center">
+  <img src="brand/juice-icon-1024.png" width="96" height="96" alt="Juice app icon: a tumbler of pink grapefruit juice with a striped straw">
+</p>
 
-**Every limit, by the glass.**
+<h1 align="center">Juice</h1>
 
-Juice is a Mac app that puts one glass of juice on a shelf for every coding CLI you use. The level of the juice is how much of that CLI's usage limit you have **left**. When a glass runs dry, a sticker on it says so (by default, "Juice is over"; you can change the words).
+<p align="center"><strong>Every limit, by the glass.</strong></p>
 
-It is a native SwiftUI app: the glasses are drawn in code, the juice sloshes, and you can click, shake, drag, fling and re-order them.
+<p align="center">
+  Shows how much usage is left on every AI coding CLI you use — across every computer you code on.<br>
+  macOS · Linux · Web · Android · MCP. Self-hosted, no cloud account, no telemetry.
+</p>
 
-## Install
+<p align="center">
+  <a href="https://openvibes.github.io/juice/"><strong>Website</strong></a> ·
+  <a href="https://github.com/OpenVibes/juice/releases/latest">Download</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-each-cli-is-read">How readers work</a> ·
+  <a href="#mcp-for-agents">MCP</a> ·
+  <a href="#security-and-privacy">Privacy</a>
+</p>
 
-1. Open `Juice-0.1.0.dmg` and drag **Juice** onto the **Applications** link.
-2. The app is signed ad hoc, not notarised, so the first time you open it: right-click Juice → **Open** → **Open**.
-3. Juice lives in the Dock and in the menu bar. Both can be turned off (one of the two stays on).
+<p align="center">
+  <img src="docs/shots/web/clean-desktop-shelf.png" alt="Juice web shelf showing Home Server and Studio Mac glasses side by side, including layered Antigravity, Claude Code, low amber Codex, empty Gemini CLI with the Juice is over sticker, frosted Antigravity with a question mark, Local LLM, and ghost OpenCode" width="100%">
+</p>
 
-Needs macOS 14 or later.
-
-To build it yourself: `./build.sh` writes `dist/Juice.app` and `dist/Juice-0.1.0.dmg`; `./build.sh install` also copies the app into `/Applications`.
+Every AI coding CLI keeps its own usage limits (5-hour windows, weekly limits, per-model quotas), usually hidden behind a different command or API. Juice puts one tapered glass of juice on a dark shelf for each CLI — the level is the percent **left**, an empty glass wears a **"Juice is over"** sticker, and a reading that fails frosts over with a `?` instead of guessing. Run the Mac app on its own, or self-host the Juice server to gather every computer's glasses in one web app, phone app, and MCP endpoint.
 
 ## What you get
 
-- **A glass per CLI.** Claude Code, Codex, Gemini CLI, Antigravity, plus any command-line tool you add yourself. Disabled providers are hidden. CLIs that are not installed show as a dashed ghost glass at the end of the shelf (switch that off in Settings).
-- **Its own colour and garnish.** Defaults: Claude terracotta with a citrus wheel, Codex green with mint, Gemini violet-to-blue with berries, Antigravity indigo with star fruit, custom providers any colour with a lemon wedge. Pick colours, use two colours for layered juice, change the garnish, or swap colours between two glasses.
-- **A live shelf.** Waves, bubbles, a straw that slurps when the glass is nearly empty, a drained glass with drops on the wall, a frosted glass with a "?" when a reading fails, and a pour animation when a glass refills.
-- **A detail card.** Click a glass: the card under the shelf lists every usage window with a level bar, the percent left and when it resets.
-- **A menu bar glass row.** Tiny glasses filled to their level, and a popover with the same shelf.
-- **Notifications** when a glass runs empty, when it is full again, and (optionally) when it drops under 20%. Sounds are off by default.
+**Glasses & shelf**
+- **A glass per CLI.** Built-in readers for Claude Code, Codex, Gemini CLI, and Antigravity, plus custom commands for local LLMs or any CLI. Uninstalled CLIs appear as a dashed ghost glass.
+- **Readable states at a glance.** Wavy meniscus, rising bubbles, striped straw, and garnish per provider (citrus wheel, mint, berries, star fruit, cherries, lemon wedge); layered colours for two-tone providers; amber below your low threshold (default 20%); frosted glass with `?` for read errors; paper sticker for empty glasses (`Juice is over`, `Juice khatam`, or custom text).
+- **Cup selector.** Pick whether each glass displays its *Tightest* window (default), *Short window* (≤ 12 h), or *Week*.
+- **Playful Mac physics.** Hover to ripple, click to open the detail card, double-click to refresh, drag to reorder, fling to clink neighbors, shake for foam, scroll to tip, or drag a straw onto another glass to swap colours. Respects Reduce Motion.
 
-### Playing with the glasses
+**Server & multi-computer**
+- **One shelf, every computer.** `juice_server` (FastAPI + SQLite, port `8980`) collects reports from any number of Macs and Linux boxes, serves the vanilla ES-module web app at `/app/`, streams live updates over SSE, and triggers on-demand reads through `/api/v1/reporter/wait`.
+- **Single-file reporter.** `juice_server/reporter.py` uses Python 3.9+ stdlib only. Installs as a systemd user unit on Linux or a LaunchAgent on macOS.
+- **History & feed.** SQLite keeps 30 days of percent-left history (recorded when a window moves by ≥ 1% or every 15 minutes) for 24 h / 7 d / 30 d saw-tooth charts, plus a filterable event feed (`empty`, `refilled`, `low`, `error`, `recovered`, `computer_offline`, `computer_online`).
+- **Scoped access & Undo.** scrypt passwords (minimum 10 characters), hashed `jus_` sessions and `juk_` API keys (`reporter`, `read`, `full`), CSRF header checks on cookie writes, login rate limiting (10 per 5 min), and an activity log with Undo for glass preferences, computer renames/deletes (30-day soft delete), and settings.
 
-| Do this | What happens |
-|---|---|
-| Hover | The glass lifts a little and the juice ripples |
-| Click | It wobbles, sloshes and fizzes, and its detail card opens |
-| Double-click | Reads that provider again, with a quick pour |
-| Drag | The glass slides and tilts, the juice counter-tilts and sloshes, the others make room; drop it to re-order (the order is saved) |
-| Fling | It slides on, bumps into its neighbours and clinks |
-| Shake | Foam and bubbles |
-| Scroll over a glass | It tips to peek |
-| Drag the straw onto another glass | The two glasses swap juice colours |
-| Right-click | Refresh · Colour… · Swap colour with ▸ · Garnish ▸ · Cup shows ▸ · Hide this glass · Provider settings… |
-| ← / → | Move the selection · **Space** sloshes · **Esc** closes the card · **⌘R** reads everything again · **⌘,** Settings |
+**Agents & phone**
+- **MCP server at `/mcp`.** Streamable HTTP with Bearer `juk_` keys (`read` or `full`) so coding agents can check which CLI still has juice before starting a task.
+- **Android notifications without a push service.** WorkManager checks `/api/v1/feed` every 15 minutes (or optional Live foreground polling every 30 s) and notifies for the event types you enable.
 
-Reduce Motion (System Settings → Accessibility → Display) turns the physics down to simple, quick eases.
+## Screenshots
 
-## How each provider is read
+<table>
+  <tr>
+    <td width="50%"><img src="docs/shots/shelf.png" alt="Juice Mac app shelf"><br><sub>Mac app shelf with six SwiftUI Canvas glasses</sub></td>
+    <td width="50%"><img src="docs/shots/detail-card.png" alt="Juice Mac app detail card"><br><sub>Mac detail card with per-window bars and reset times</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/shots/web/clean-desktop-history.png" alt="Juice web app history charts"><br><sub>Web History view with saw-tooth refill charts</sub></td>
+    <td width="50%"><img src="docs/shots/web/clean-desktop-feed.png" alt="Juice web app event feed"><br><sub>Web Feed of empty, low, refilled, error, and offline events</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/shots/phone/shelf.png" width="280" alt="Juice Android app shelf"><br><sub>Android shelf, two glasses per row</sub></td>
+    <td width="50%" align="center"><img src="docs/shots/phone/glass.png" width="280" alt="Juice Android glass screen"><br><sub>Android glass: windows, refill times, history</sub></td>
+  </tr>
+</table>
 
-Juice only reads what your CLIs already know. It never asks you to paste a key, and it never writes to a CLI's files or refreshes a token.
+<sub>Screenshots show the built-in demo servers with made-up data and placeholder accounts.</sub>
 
-| Provider | How |
-|---|---|
-| **Codex** | Runs `codex app-server` and asks it for the account's rate limits (the 5-hour and weekly windows). If that fails it falls back to the last rate-limit record in `~/.codex/sessions`, shown as stale. |
-| **Claude Code** | 1) Uses the login Claude Code keeps in your Keychain to call Anthropic's usage endpoint (macOS asks once whether Juice may read that item). 2) If that is not possible, starts `claude` in a hidden terminal, opens `/usage` and reads the screen. 3) As a last resort it shows the usage snapshot Claude Code caches in `~/.claude.json`, clearly marked as old. |
-| **Gemini CLI** | Uses the login in `~/.gemini/oauth_creds.json` to ask Google's Code Assist quota endpoint. Each model's quota is one window. |
-| **Antigravity** | Runs `agy usage --json` (Antigravity installs `agy` in `~/.gemini/bin`, which Juice searches). Each model group (Gemini models; Claude & GPT models) gives a weekly and a 5-hour window; a 5-hour window marked `disabled` is left out. |
-| **Custom** | Runs your usage command (see below). |
+## Quick start
 
-Any built-in provider can also be given a **usage command**; if one is set it takes over from the built-in reader.
+You need Docker with Compose v2 (or Python 3.11+ to run directly).
 
-When a reading fails, the glass keeps the last good level, dimmed, with "last read 12 min ago". When a window's reset time has passed, Juice assumes 0% used until the next real reading.
+1. Clone the repo and enter `server/`:
 
-Juice finds the CLI programs even though a Dock app has no shell `PATH`: your override first, then the usual folders (Homebrew, `~/.local/bin`, npm, nvm, Bun…), then once per launch a login shell's `command -v`. Every subprocess has a time limit and is killed when it runs out.
-
-### The cup shows
-
-Each provider has more than one window (for example 5 hours and the week). **Cup shows** chooses which one fills the glass: *Tightest* (the lowest percent left, the default), *Short window*, or *Week*.
-
-## Custom providers
-
-**Settings → Providers → +**, then give it a name, a colour and a **usage command**. The command runs through `/bin/zsh -lc` with a 20 second limit. What it prints can be:
-
-- a bare number: `37`, `37%` or `0.37`
-- JSON with one number: `{"left": 37}` or `{"used": 63}`
-- JSON with several windows:
-
-```json
-{
-  "account": "work",
-  "plan": "Team",
-  "windows": [
-    { "title": "5 hours", "used": 63, "resets_at": "2026-12-19T16:10:00Z" },
-    { "title": "Week",    "left": 41, "resets_in": 86400 }
-  ]
-}
+```sh
+git clone https://github.com/OpenVibes/juice.git
 ```
 
-`resets_at` is an ISO date or a Unix time; `resets_in` is seconds from now. **Output means** tells Juice whether a bare number is the percent *left* or the percent *used*. An optional **account command** prints a name or e-mail to show under the glass when **Show accounts** is on. **Test now** runs it and shows what Juice understood.
+```sh
+cd juice/server
+```
+
+2. Copy the optional environment file and start the container:
+
+```sh
+cp .env.example .env
+```
+
+```sh
+docker compose up -d --build
+```
+
+3. Verify the server is healthy (replace `100.64.0.1` with your server's Tailscale or WireGuard address):
+
+```sh
+curl -fsS http://100.64.0.1:8980/api/v1/health
+```
+
+4. Open `http://100.64.0.1:8980/app/` and register the first account (password minimum: 10 characters). The first account becomes the owner and registration closes automatically.
+
+5. In **Settings → Keys**, create a `reporter` key, then run the setup one-liner on any Linux or macOS machine you want to track:
+
+```sh
+curl -fsS http://100.64.0.1:8980/reporter.py -o ~/.local/bin/juice-reporter && python3 ~/.local/bin/juice-reporter setup --server http://100.64.0.1:8980 --key juk_YOUR_REPORTER_KEY && python3 ~/.local/bin/juice-reporter install-service
+```
+
+Config is saved to `~/.config/juice/reporter.json` (mode `600`). Check it any time with `python3 ~/.local/bin/juice-reporter status` or inspect the JSON without sending via `python3 ~/.local/bin/juice-reporter print`.
+
+### Try the throwaway demo
+
+```sh
+uv venv .venv-site && uv pip install --python .venv-site/bin/python -e .
+```
+
+```sh
+.venv-site/bin/juice demo --port 8981
+```
+
+Open `http://127.0.0.1:8981/app/` and sign in with `demo@example.com` / `demo-password-1`. Set `JUICE_DEMO_TICK=0` to keep levels fixed.
+
+## Apps per platform
+
+| Platform | Asset / Path | Notes |
+|---|---|---|
+| Server | `server/` (Docker Compose) | FastAPI + SQLite on port `8980`; serves `/`, `/app/`, `/api/v1/`, `/api/docs`, `/mcp`, `/reporter.py`. |
+| Reporter | `juice_server/reporter.py` | Single stdlib Python 3.9+ file for Linux and macOS (systemd user unit or LaunchAgent). |
+| Web app | `/app/` | Vanilla ES modules, no build step, responsive down to 390 px, `⌘K` / `Ctrl+K` quick jump. |
+| Mac app | `Juice-mac.dmg` (`macos/`) | Native SwiftUI (macOS 14+), shelf + menu bar + Keychain server key. **Ad-hoc signed:** first launch requires right-click → **Open** → **Open**. |
+| Android | `Juice-android.apk` | Kotlin + Jetpack Compose (`com.openvibes.juice`); server address typed on first launch, WorkManager notifications without push services. |
+
+To send readings from the Mac app to your server: **Settings → General → Juice server**, toggle on, enter `http://100.64.0.1:8980` and a `reporter` (or `full`) key. The key is stored in the login Keychain.
 
 ## Settings
 
-- **General**: refresh every 1, 2, 5 (default), 10, 15, 30 or 60 minutes, or manual only; the empty-glass sticker text (presets "Juice is over", "Juice khatam", "Out of juice", or anything you type, with a live preview); show accounts (off by default); show missing CLIs; show the main window at launch; Dock and menu bar; open at login; sounds; notifications.
-- **Providers**: switch each on or off, drag to re-order, and edit colours, garnish, cup, program path, usage command and account command.
-- Juice also reads again when the Mac wakes, when you come back to the app after the data went stale, and on demand (double-click a glass, ⌘R, the refresh button).
+| Variable | Default | What it does |
+|---|---|---|
+| `JUICE_DATA` | `/data` | Folder holding `juice.sqlite` (WAL mode). |
+| `JUICE_HOST` | `0.0.0.0` | Listen address. Keep port `8980` firewalled to a private network. |
+| `JUICE_PORT` | `8980` | HTTP listen port. |
+| `JUICE_TZ` | `UTC` | Time zone used when formatting reset times inside feed event bodies. |
+| `JUICE_REGISTRATION` | `closed` | `closed` closes sign-up after the first owner account; `open` allows member sign-ups. |
+| `JUICE_PUBLIC_URL` | *(empty)* | Optional base URL advertised for your server. |
+| `JUICE_HISTORY_DAYS` | `30` | Days of percent-left history retained by the hourly cleanup task. |
 
-Settings are one JSON file: `~/Library/Application Support/Juice/config.json`.
+CLI commands (`juice --help`): `serve`, `demo`, `create-key --email … --name … --scope full|read|reporter`, `reset-password --email …`.
 
-## Privacy
+## How it works
 
-- Juice talks to the network only for the usage endpoints of the CLIs you use (Anthropic and Google when you use Claude Code or Gemini CLI; Codex talks to its own service through `codex` itself). There is no analytics and no update ping.
-- Tokens are read at the moment of a request, are never logged, printed or stored by Juice, and are never refreshed or written back.
-- E-mail addresses are only shown on screen when **Show accounts** is on, and are never saved in Juice's config.
+```mermaid
+flowchart LR
+  M["Mac app (macos/)"] -- "POST /api/v1/report" --> S["Juice server (FastAPI + SQLite :8980)"]
+  R["reporter.py (Linux / macOS)"] -- "POST /api/v1/report" --> S
+  S -- "GET /reporter/wait (read_now)" --> M
+  S -- "GET /reporter/wait (read_now)" --> R
+  S -- "SSE + REST /api/v1" --> W["Web app (/app/)"]
+  S -- "Feed polling (WorkManager)" --> A["Android app"]
+  S -- "Streamable HTTP (/mcp)" --> C["Coding agents (MCP)"]
+```
 
-## Test hooks
+1. Each computer reads its own locally installed CLIs on an interval (default 5 minutes) and long-polls `/api/v1/reporter/wait` so a refresh from the browser or phone triggers a new read immediately.
+2. The server normalizes windows (expired reset times show as 100% left), selects the active cup window, computes glass state, stores history, and emits feed events through a 60-second watcher thread.
+3. Clients never recompute rules — they only draw what the API returns. See [CONTRACT.md](CONTRACT.md) for the frozen v1 API contract.
 
-For layout checks without a screen-recording permission. All of them render the real views off screen and exit.
+## How each CLI is read
+
+| Provider | How it reads | Fallback |
+|---|---|---|
+| **Claude Code** | Reads the local login (`~/.claude/.credentials.json` on Linux, Keychain on macOS) and calls `https://api.anthropic.com/api/oauth/usage` with `anthropic-beta: oauth-2025-04-20`. Never refreshes or writes tokens. | Mac app falls back to `claude` `/usage` in a hidden terminal, then cached snapshot in `~/.claude.json` marked old. |
+| **Codex** | Runs `codex app-server` over stdio JSON-RPC (`account/rateLimits/read`, `account/read`). | Newest `~/.codex/sessions/**/rollout-*.jsonl` record with `rate_limits` (`from_last_session: true`). |
+| **Gemini CLI** | Reads `~/.gemini/oauth_creds.json` and calls Google's Code Assist quota endpoint. Each model's quota is one window. | Reports `not installed` when neither `gemini` nor creds exist. |
+| **Antigravity** | Runs `agy usage --json` (searches `~/.gemini/bin` and `PATH`) and skips `disabled` buckets. | Reads account email from the newest `~/.gemini/antigravity-cli/log/*.log`. |
+| **Custom** | Runs your shell command and parses a bare number (`37`, `37%`, `0.37`) or JSON (`{"left": 37}`, `{"used": 63}`, or `{"windows": [...]}`). | Reports error text if parsing or execution fails. |
+
+## MCP for agents
+
+Create a `read` key (or `full` to allow `refresh()`) in **Settings → Keys**, then add Juice to Claude Code:
 
 ```sh
-# made-up providers and readings, no subprocess, no network, nothing saved
-JUICE_DEMO=1 dist/Juice.app/Contents/MacOS/Juice
-
-# write a PNG of a view (2x) and quit
-JUICE_DEMO=1 JUICE_SNAPSHOT=/tmp/shelf.png dist/Juice.app/Contents/MacOS/Juice
+claude mcp add --transport http juice http://100.64.0.1:8980/mcp --header "Authorization: Bearer juk_YOUR_KEY"
 ```
 
-| Variable | Values |
-|---|---|
-| `JUICE_DEMO` | `1` — demo data. `JUICE_DEMO_SHOW_ACCOUNTS=1` also shows the made-up accounts |
-| `JUICE_SNAPSHOT` | output PNG path |
-| `JUICE_SNAPSHOT_VIEW` | `shelf` (default), `menubar`, `menubar-label`, `settings-general`, `settings-providers`, `settings-add`, `settings-about`, `detail:<provider>`, `glass:<provider>` |
-| `JUICE_SNAPSHOT_SIZE` | e.g. `1100x640` |
-| `JUICE_SNAPSHOT_TIME` | animation clock in seconds (waves and bubbles), default `4.5` |
-| `JUICE_SNAPSHOT_ACTION` | `slosh:<provider>`, `select:<provider>`, `drag:<provider>:<dx>[:release]`, `hover:<provider>`, `pour:<provider>` |
-| `JUICE_SNAPSHOT_PROVIDER` | which provider the Providers tab shows |
-| `JUICE_CLAUDE_NO_KEYCHAIN` | `1` — skip the Keychain and read Claude through `/usage` only |
-| `JUICE_CONFIG` | path of a config file to use instead of the one in Application Support (for tests) |
-| `JUICE_TRACE` | `1` — print frames per second and paint time to stderr |
+| Tool | Scope | What it returns |
+|---|---|---|
+| `juice_left()` | `read` | Every visible glass, one line each: computer, name, account, percent left, cup window, refill time. |
+| `glass(name_or_id, computer?)` | `read` | One glass with every window and its reset time. |
+| `which_has_juice(kind?)` | `read` | Matching glasses sorted by percent left descending. |
+| `history(name_or_id, hours=24)` | `read` | Compact percent-left history points (1–720 h). |
+| `refresh(computer?)` | `full` | Asks computers to read now, waits up to 20 s, then returns `juice_left()`. |
+
+## Security and privacy
+
+- **Tokens never leave your computer.** Juice never stores, refreshes, logs, prints, or uploads CLI OAuth tokens. The server receives only percentages, reset times, account emails, plan names, source names, and error messages.
+- **Plain HTTP — keep it on Tailscale or WireGuard.** Juice does not terminate TLS itself. Do not expose port `8980` to the public internet or untrusted LANs.
+- **Undocumented endpoints can break.** The Claude Code and Gemini CLI readers rely on undocumented usage endpoints, and Codex / Antigravity readers parse CLI output. When a read fails, Juice shows `can't read` and keeps any prior good snapshot as stale rather than inventing numbers.
+- **Auth inside the app.** Passwords are hashed with scrypt (minimum 10 characters). Session (`jus_`) and API (`juk_`) tokens are stored only as hashes. Cookie-authenticated writes require `X-Juice: 1`. Login is rate-limited to 10 attempts per 5 minutes per IP and email.
+- **No analytics, no trackers, no third-party scripts.**
+
+## Development
+
+The web app uses vanilla ES modules with no build step. Install editable with tests and run pytest:
 
 ```sh
-# what the real readers return, as JSON (e-mails are shown as <account>)
-dist/Juice.app/Contents/MacOS/Juice --probe
-dist/Juice.app/Contents/MacOS/Juice --probe codex claude
-dist/Juice.app/Contents/MacOS/Juice --probe --show-accounts
+uv venv .venv-site && uv pip install --python .venv-site/bin/python -e '.[test]'
 ```
 
-Screenshots of every view are in `docs/shots/`.
-
-## Layout
-
-```
-Package.swift            Swift package, macOS 14+
-build.sh                 app + DMG
-brand/make-icon.swift    draws the icon (Core Graphics) and builds AppIcon.icns
-Sources/Juice/
-  Model/                 config, store, demo data, notifications
-  Readers/               one reader per provider, process runner, terminal emulator
-  Painting/              glass, liquid, straw, garnishes, stickers (all Core Graphics via SwiftUI Canvas)
-  UI/                    shelf, physics, detail card, menu bar, settings
+```sh
+.venv-site/bin/pytest -q
 ```
 
-MIT licence.
+Check the Mac app build on macOS 14+:
 
-### Film footage
+```sh
+cd macos && ./build.sh
+```
 
-`JUICE_DEMO=film JUICE_RECORD=/out/dir JUICE_RECORD_SCRIPT=takes.txt Juice` renders the real shelf frame by frame
-at 60 fps while playing a script of cues (`<seconds> slosh|select|drag|fling|shake|set|pour|swap|label|accounts …`,
-documented in `Sources/Juice/Recorder.swift`). `JUICE_DEMO=film` is a five-glass demo shelf where every glass reads.
+Build and test the Android app (JDK 21, Android SDK, Gradle 8.11; `build.sh` says where it looks for them):
+
+```sh
+cd android && ./build.sh test
+```
+
+### Project layout
+
+```text
+CONTRACT.md              Frozen v1 API, reporter, and MCP contract
+juice_server/            FastAPI server, SQLite DB, auth, SSE bus, MCP, reporter.py
+  web/app/               Vanilla ES-module web app (canvas glass painter in js/glass/)
+  web/landing/           Small server root landing page at /
+macos/                   Native SwiftUI Mac app and DMG build script
+android/                 Kotlin + Jetpack Compose Android app (./build.sh test|debug|release)
+server/                  Dockerfile, docker-compose.yml, .env.example, deploy.sh
+site/                    Static product landing site deployed to GitHub Pages
+tests/                   pytest suite covering auth scopes, events, MCP, and reporter
+docs/                    Product notes and demo screenshots
+```
+
+## License
+
+MIT License — Copyright (c) 2026 OpenVibes. See [LICENSE](LICENSE).
+
+Juice is not affiliated with Anthropic, OpenAI, or Google. Claude, Codex, and Gemini are trademarks of their respective owners.

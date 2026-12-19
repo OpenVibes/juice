@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juice — Every limit, by the glass.</title>
+  <meta name="description" content="Every AI coding CLI you use has limits. Juice shows how much is left on each one as a glass of juice, across every computer you code on.">
+  <meta name="theme-color" content="#120E10">
+  <meta property="og:title" content="Juice — Every limit, by the glass.">
+  <meta property="og:description" content="Claude Code, Codex, Gemini CLI, Antigravity, and custom CLIs — shown as live glasses of juice across your Mac, server, web app, and phone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://openvibes.github.io/juice/">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Juice — Every limit, by the glass.">
+  <meta name="twitter:description" content="Self-hosted usage limits for every AI coding CLI, poured onto one shelf.">
+  <meta name="twitter:image" content="assets/og-image.jpg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Juice home">
+        <img src="assets/icon.svg" alt="" width="28" height="28" class="brand-icon">
+        <span class="brand-name">Juice</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#film">Film</a>
+        <a href="#how">How it works</a>
+        <a href="#screens">Screens</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="github-link" href="https://github.com/OpenVibes/juice" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-label="Juice overview">
+      <div class="container hero-copy">
+        <div class="pill reveal">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Open source · self-hosted · v0.2.0</span>
+        </div>
+
+        <h1 class="hero-title reveal">Every limit, <span class="grapefruit">by the glass.</span></h1>
+
+        <p class="hero-lede reveal">
+          Know what&rsquo;s left on
+          <span class="swap-wrap" aria-live="polite">
+            <span class="swap-word" id="swap-word">Claude Code</span>
+          </span>
+          across every computer you code on. Self-hosted, read-only, no cloud account.
+        </p>
+
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary" href="https://github.com/OpenVibes/juice/releases/latest/download/Juice-mac.dmg">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/>
+            </svg>
+            Download for Mac
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/OpenVibes/juice/releases/latest/download/Juice-android.apk">
+            Android APK
+          </a>
+          <a class="btn btn-ghost" href="#install">
+            Install the server <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container hero-shelf-wrap reveal">
+        <div class="shelf-frame">
+          <div class="shelf-chrome">
+            <div class="shelf-chrome-left">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="shelf-host">Studio Mac</span>
+              <span class="shelf-meta mono">live canvas · demo data</span>
+            </div>
+            <div class="shelf-chrome-controls" role="group" aria-label="Shelf controls">
+              <button type="button" class="chip-btn" id="toggle-accounts" aria-pressed="false">Show accounts</button>
+              <button type="button" class="chip-btn" id="toggle-sticker" title="Switch empty sticker text">Sticker: Juice is over</button>
+              <button type="button" class="chip-btn chip-btn-mint" id="refill-all">Refill all</button>
+            </div>
+          </div>
+
+          <div class="hero-stage" id="hero-stage">
+            <canvas id="hero-canvas" aria-label="Interactive shelf of AI coding CLI usage glasses"></canvas>
+            <div class="hero-hits" id="hero-hits"></div>
+          </div>
+        </div>
+        <p class="shelf-hint mono">
+          Move across the bar to slosh · Click any glass to drink (hits 0%, sticker lands, refills with a pour)
+        </p>
+      </div>
+    </section>
+
+    <!-- Works-with marquee -->
+    <div class="marquee" aria-label="Supported tools and platforms">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Claude Code</span><i aria-hidden="true">·</i>
+          <span>Codex</span><i aria-hidden="true">·</i>
+          <span>Gemini CLI</span><i aria-hidden="true">·</i>
+          <span>Antigravity</span><i aria-hidden="true">·</i>
+          <span>Custom CLIs</span><i aria-hidden="true">·</i>
+          <span>macOS 14+</span><i aria-hidden="true">·</i>
+          <span>Linux</span><i aria-hidden="true">·</i>
+          <span>Android</span><i aria-hidden="true">·</i>
+          <span>Docker Compose</span><i aria-hidden="true">·</i>
+          <span>MCP</span><i aria-hidden="true">·</i>
+          <span>Tailscale &amp; WireGuard</span><i aria-hidden="true">·</i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Claude Code</span><i>·</i>
+          <span>Codex</span><i>·</i>
+          <span>Gemini CLI</span><i>·</i>
+          <span>Antigravity</span><i>·</i>
+          <span>Custom CLIs</span><i>·</i>
+          <span>macOS 14+</span><i>·</i>
+          <span>Linux</span><i>·</i>
+          <span>Android</span><i>·</i>
+          <span>Docker Compose</span><i>·</i>
+          <span>MCP</span><i>·</i>
+          <span>Tailscale &amp; WireGuard</span><i>·</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Launch film -->
+    <section class="section" id="film" aria-label="Launch film">
+      <div class="container">
+        <p class="kicker">Launch film</p>
+        <h2 class="section-title">Sixty seconds at the bar.</h2>
+        <p class="section-lede">See the live shelf, the pour, the sticker, and every computer side by side.</p>
+
+        <div class="film-frame reveal">
+          <div class="film-bezel">
+            <video controls preload="none" playsinline poster="assets/film-poster.jpg" width="1920" height="1080">
+              <source src="https://github.com/OpenVibes/juice/releases/latest/download/Juice_demo.mp4" type="video/mp4">
+              Your browser doesn&rsquo;t support inline video.
+              <a href="https://github.com/OpenVibes/juice/releases/latest/download/Juice_demo.mp4">Download Juice_demo.mp4</a>.
+            </video>
+          </div>
+          <div class="film-caption mono">
+            <span>Captured from demo data · no real accounts or tokens</span>
+            <a href="https://github.com/OpenVibes/juice/releases/latest/download/Juice_demo.mp4" rel="noopener">Open MP4 &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facts strip -->
+    <section class="section facts-section" id="facts" aria-label="Key numbers">
+      <div class="container">
+        <div class="facts-grid reveal">
+          <div class="fact">
+            <span class="fact-num" data-count="4" data-suffix="+">4+</span>
+            <span class="fact-label">Built-in CLI readers</span>
+            <span class="fact-note">Claude Code, Codex, Gemini CLI, Antigravity — plus any custom command.</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num">5 h / 7 d</span>
+            <span class="fact-label">Windows &amp; models</span>
+            <span class="fact-note">Per-model quotas included. Each glass shows tightest, short, or week.</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num" data-count="5" data-suffix=" min">5 min</span>
+            <span class="fact-label">Default refresh</span>
+            <span class="fact-note">Long-polled via <code>/reporter/wait</code> for instant phone refreshes.</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num" data-count="1">1</span>
+            <span class="fact-label">Stdlib reporter file</span>
+            <span class="fact-note"><code>reporter.py</code> runs on Python 3.9+ with zero pip dependencies.</span>
+          </div>
+          <div class="fact">
+            <span class="fact-num" data-count="5">5</span>
+            <span class="fact-label">MCP tools</span>
+            <span class="fact-note"><code>juice_left</code>, <code>glass</code>, <code>which_has_juice</code>, <code>history</code>, <code>refresh</code>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One shelf, every computer -->
+    <section class="section" id="how" aria-label="How Juice works">
+      <div class="container">
+        <p class="kicker">How it works</p>
+        <h2 class="section-title">One shelf, every computer.</h2>
+        <p class="section-lede">
+          Each machine reads its own CLIs locally and sends only the numbers to a FastAPI server you run on port 8980.
+        </p>
+
+        <div class="arch-card reveal">
+          <svg class="arch-wires" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path class="wire-base" d="M 290 82 C 330 82, 326 160, 362 160"/>
+            <path class="wire-flow flow-pink" d="M 290 82 C 330 82, 326 160, 362 160"/>
+            <path class="wire-base" d="M 290 238 C 330 238, 326 160, 362 160"/>
+            <path class="wire-flow flow-mint" d="M 290 238 C 330 238, 326 160, 362 160"/>
+            <path class="wire-base" d="M 638 160 C 674 160, 670 82, 710 82"/>
+            <path class="wire-flow flow-amber" d="M 638 160 C 674 160, 670 82, 710 82"/>
+            <path class="wire-base" d="M 638 160 C 674 160, 670 238, 710 238"/>
+            <path class="wire-flow flow-pink" d="M 638 160 C 674 160, 670 238, 710 238"/>
+          </svg>
+
+          <div class="arch-grid">
+            <div class="arch-col">
+              <div class="arch-node">
+                <div class="node-head">
+                  <span class="node-badge badge-pink">macOS</span>
+                  <span class="mono node-path">macos/</span>
+                </div>
+                <h3>Mac app</h3>
+                <p>Reads your Mac&rsquo;s CLIs, lives on a physical shelf and in the menu bar. Sends readings if you turn on server sync.</p>
+              </div>
+              <div class="arch-node">
+                <div class="node-head">
+                  <span class="node-badge badge-mint">Linux / macOS</span>
+                  <span class="mono node-path">reporter.py</span>
+                </div>
+                <h3>Reporter</h3>
+                <p>One stdlib Python file for computers without the Mac app. Installs as a systemd user service or LaunchAgent.</p>
+              </div>
+            </div>
+
+            <div class="arch-col arch-col-center">
+              <div class="arch-node arch-node-server">
+                <div class="node-head">
+                  <span class="node-badge badge-amber">Port 8980</span>
+                  <span class="mono node-path">juice_server/</span>
+                </div>
+                <h3>Juice server</h3>
+                <p>FastAPI + SQLite on your own box. Gathers every computer&rsquo;s glasses, stores 30 days of history, streams SSE events, serves the web app and MCP.</p>
+                <div class="node-routes mono">
+                  <span>/app/</span>
+                  <span>/api/v1/</span>
+                  <span>/mcp</span>
+                  <span>/reporter.py</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-col">
+              <div class="arch-node">
+                <div class="node-head">
+                  <span class="node-badge badge-amber">Web &amp; Phone</span>
+                  <span class="mono node-path">/app/ · APK</span>
+                </div>
+                <h3>Web &amp; Android</h3>
+                <p>Same canvas glasses in any browser, plus the Android app with WorkManager alerts when a glass runs dry or refills.</p>
+              </div>
+              <div class="arch-node">
+                <div class="node-head">
+                  <span class="node-badge badge-pink">MCP</span>
+                  <span class="mono node-path">/mcp</span>
+                </div>
+                <h3>Coding agents</h3>
+                <p>Scoped <code>juk_</code> keys let Claude Code and other agents ask &ldquo;which CLI still has juice?&rdquo; before picking a runner.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="honesty-row reveal">
+          <div class="honesty-item">
+            <span class="honesty-tag mono">01 · Tokens stay home</span>
+            <h3>Local logins only.</h3>
+            <p>Each reader uses the login already on that computer and only calls that CLI&rsquo;s own usage endpoint (Anthropic, Google) or runs the CLI itself (<code>codex app-server</code>, <code>agy usage</code>). Tokens are never refreshed, written, or sent to Juice.</p>
+          </div>
+          <div class="honesty-item">
+            <span class="honesty-tag mono">02 · Private by default</span>
+            <h3>Plain HTTP, tailnet first.</h3>
+            <p>The server receives only percentages, reset times, account emails, and plan names — no prompts, no code, no keys. Traffic is plain HTTP, so keep port <code>8980</code> on Tailscale or WireGuard.</p>
+          </div>
+          <div class="honesty-item">
+            <span class="honesty-tag mono">03 · No guesswork</span>
+            <h3>Fails loud, never fakes.</h3>
+            <p>Readers follow undocumented endpoints and CLI outputs that can change. When one breaks, that glass frosts over with a <code>?</code> and says <code>can&rsquo;t read</code> instead of inventing a number.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-label="Features">
+      <div class="container">
+        <p class="kicker">What you get</p>
+        <h2 class="section-title">Serious plumbing, playful glasses.</h2>
+        <p class="section-lede">Built so you glance once instead of checking four terminals.</p>
+
+        <div class="features-grid">
+          <article class="feature-card reveal" data-tilt>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 4h14l-1.8 14.5A2 2 0 0 1 15.2 20H8.8a2 2 0 0 1-2-1.5L5 4Z"/>
+                <path d="M6.3 11.5c2 1 3.7-1 5.7 0s3.7-1 5.7 0"/>
+                <path d="M13 18 16 2"/>
+              </svg>
+            </div>
+            <h3>A glass per CLI.</h3>
+            <p>Tapered tumblers with a wavy meniscus, rising bubbles, striped straws, and garnishes — citrus wheel, mint, berries, star fruit, cherries, or lemon wedge. Layered colours when a provider uses two.</p>
+          </article>
+
+          <article class="feature-card reveal" data-tilt>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="12" height="9" rx="1.5"/>
+                <path d="M1 16h16"/>
+                <rect x="14" y="10" width="7" height="10" rx="1.5"/>
+              </svg>
+            </div>
+            <h3>Every computer together.</h3>
+            <p>Studio Mac, Home Server, and every dev box sit on one page. Press Refresh from your phone or browser and <code>/reporter/wait</code> tells the right computer to read right now.</p>
+          </article>
+
+          <article class="feature-card reveal" data-tilt>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7 8-4 4 4 4"/>
+                <path d="m17 8 4 4-4 4"/>
+                <path d="m14 4-4 16"/>
+              </svg>
+            </div>
+            <h3>Made for agents too.</h3>
+            <p>Streamable HTTP MCP at <code>/mcp</code> with read or full <code>juk_</code> keys. Agents call <code>which_has_juice()</code> to route work before hitting a rate limit wall.</p>
+          </article>
+
+          <article class="feature-card reveal" data-tilt>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17 8 7l4 8 4-9 5 11"/>
+                <path d="M3 20h18"/>
+              </svg>
+            </div>
+            <h3>History with refill jumps.</h3>
+            <p>SQLite stores percent-left points every time usage moves by 1% or every 15 minutes, kept for 30 days. View 24 h, 7 d, or 30 d saw-tooth charts per window.</p>
+          </article>
+
+          <article class="feature-card reveal" data-tilt>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+              </svg>
+            </div>
+            <h3>Alerts without push clouds.</h3>
+            <p>Pick your low threshold and empty sticker wording (&ldquo;Juice is over&rdquo;, &ldquo;Juice khatam&rdquo;, or custom). Android polls <code>/api/v1/feed</code> locally with WorkManager — no external push service.</p>
+          </article>
+
+          <article class="feature-card reveal" data-tilt>
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <h3>Boring security, on purpose.</h3>
+            <p>scrypt passwords (10-character minimum), hashed <code>jus_</code> sessions and <code>juk_</code> keys, CSRF header checks, rate-limited login, Undo on settings edits, and zero analytics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screens -->
+    <section class="section" id="screens" aria-label="Screenshots">
+      <div class="container">
+        <p class="kicker">Screens</p>
+        <h2 class="section-title">Same shelf, three sizes.</h2>
+        <p class="section-lede">Native SwiftUI on the Mac, vanilla ES modules on the web, Kotlin and Jetpack Compose on Android.</p>
+
+        <div class="tab-bar" role="tablist" aria-label="Platform screenshots">
+          <button class="tab-btn is-active" role="tab" type="button" id="tab-mac" aria-selected="true" aria-controls="panel-mac" data-tab="mac">Mac app</button>
+          <button class="tab-btn" role="tab" type="button" id="tab-web" aria-selected="false" aria-controls="panel-web" data-tab="web">Web app</button>
+          <button class="tab-btn" role="tab" type="button" id="tab-phone" aria-selected="false" aria-controls="panel-phone" data-tab="phone">Phone</button>
+        </div>
+
+        <!-- Mac panel -->
+        <div class="tab-panel is-active" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
+          <div class="shot-stage">
+            <div class="shot-subtabs" role="tablist" aria-label="Mac app views">
+              <button type="button" class="subtab-btn is-active" role="tab" aria-selected="true" data-shot-target="mac" data-src="assets/shots/mac-shelf.webp" data-w="1600" data-h="931" data-alt="Juice Mac app shelf showing Claude, Codex, empty Gemini with Juice is over sticker, frosted Antigravity with question mark, Local LLM, and ghost Pocket CLI" data-cap="Mac app shelf: six glasses rendered in SwiftUI Canvas with contact shadows and bar reflections.">Shelf</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-shot-target="mac" data-src="assets/shots/mac-detail.webp" data-w="1600" data-h="1000" data-alt="Juice Mac app with Claude selected and detail card showing 5 hours, Week, and Week Opus bars" data-cap="Detail card beneath the selected glass lists every usage window and reset time.">Detail card</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-shot-target="mac" data-src="assets/shots/mac-menubar.webp" data-w="936" data-h="712" data-alt="Juice menu bar popover with compact glasses, selected summary line, and quick actions" data-cap="Menu bar popover: glance at every glass without leaving your editor.">Menu bar</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-shot-target="mac" data-src="assets/shots/mac-settings.webp" data-w="1200" data-h="1333" data-alt="Juice Mac app General settings with refresh interval, empty-glass sticker live preview, and notification toggles" data-cap="General settings with live empty-sticker preview, refresh cadence, and optional server sync.">Settings</button>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-window">
+                <img id="img-mac" src="assets/shots/mac-shelf.webp" width="1600" height="931" loading="lazy" alt="Juice Mac app shelf showing Claude, Codex, empty Gemini with Juice is over sticker, frosted Antigravity with question mark, Local LLM, and ghost Pocket CLI">
+              </div>
+              <figcaption id="cap-mac" class="mono">Mac app shelf: six glasses rendered in SwiftUI Canvas with contact shadows and bar reflections. Demo data.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Web panel -->
+        <div class="tab-panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" hidden>
+          <div class="shot-stage">
+            <div class="shot-subtabs" role="tablist" aria-label="Web app views">
+              <button type="button" class="subtab-btn is-active" role="tab" aria-selected="true" data-shot-target="web" data-src="assets/shots/web-shelf.webp" data-w="1600" data-h="1429" data-alt="Juice web app shelf displaying Home Server and Studio Mac glasses side by side with live feed strip" data-cap="Web shelf: Home Server and Studio Mac side by side, live over SSE with account pills.">Shelf</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-shot-target="web" data-src="assets/shots/web-detail.webp" data-w="1600" data-h="1000" data-alt="Juice web app glass detail drawer showing 5 hours and Week windows, cup selector, and 24-hour saw-tooth chart" data-cap="Glass drawer: windows, cup selector (Tightest / Short / Week), 24 h / 7 d chart, rename and hide.">Detail card</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-shot-target="web" data-src="assets/shots/web-history.webp" data-w="1600" data-h="1000" data-alt="Juice web app History view with saw-tooth percent-left charts across all glasses" data-cap="History view: inline SVG saw-tooth charts across 24 h, 7 d, or 30 d for every glass.">History</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-shot-target="web" data-src="assets/shots/web-feed.webp" data-w="1600" data-h="1000" data-alt="Juice web app Feed showing empty, low, refilled, error, and computer online/offline events" data-cap="Feed: every empty, low, refill, error, and offline event, filterable by type.">Feed</button>
+              <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-shot-target="web" data-src="assets/shots/web-settings.webp" data-w="1400" data-h="1603" data-alt="Juice web app Settings with account, API keys, MCP command, reporter one-liner, and activity log" data-cap="Settings: scoped keys, reporter setup one-liner, MCP add command, phone alerts, and Undo log.">Settings</button>
+            </div>
+            <figure class="shot-figure">
+              <div class="shot-window">
+                <img id="img-web" src="assets/shots/web-shelf.webp" width="1600" height="1429" loading="lazy" alt="Juice web app shelf displaying Home Server and Studio Mac glasses side by side with live feed strip">
+              </div>
+              <figcaption id="cap-web" class="mono">Web shelf: Home Server and Studio Mac side by side, live over SSE with account pills. Demo data.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Phone panel -->
+        <div class="tab-panel" role="tabpanel" id="panel-phone" aria-labelledby="tab-phone" hidden>
+          <div class="phone-pair">
+            <figure class="phone-item">
+              <div class="phone-frame">
+                <div class="phone-speaker" aria-hidden="true"></div>
+                <img src="assets/shots/android-shelf.webp" width="780" height="1740" loading="lazy" alt="Juice Android app: the Home Server shelf with Antigravity, Claude Code, Codex running low and OpenCode not installed">
+              </div>
+              <figcaption class="mono">Android · Shelf</figcaption>
+            </figure>
+            <figure class="phone-item">
+              <div class="phone-frame">
+                <div class="phone-speaker" aria-hidden="true"></div>
+                <img src="assets/shots/android-glass.webp" width="780" height="1740" loading="lazy" alt="Juice Android app: Claude Code glass with its 5 hours and Week windows, refill times and a 24 hour history chart">
+              </div>
+              <figcaption class="mono">Android · Glass</figcaption>
+            </figure>
+          </div>
+          <p class="phone-note mono">
+            Notifications come from a 15-minute background check of your own server, or every 30 s with Live watching on. No push service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="section" id="install" aria-label="Install guide">
+      <div class="container">
+        <p class="kicker">Install</p>
+        <h2 class="section-title">Up and pouring in six steps.</h2>
+        <p class="section-lede">Replace <code>100.64.0.1</code> with your server&rsquo;s Tailscale or WireGuard address.</p>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <div class="step-num mono">01</div>
+            <div class="step-body">
+              <h3>Start the Juice server</h3>
+              <p>Requires Docker with Compose v2. Listens on port <code>8980</code> over plain HTTP, with data persisted in the <code>juice_data</code> volume.</p>
+              <div class="code-box">
+                <pre><code>git clone https://github.com/OpenVibes/juice.git
+cd juice/server
+cp .env.example .env
+docker compose up -d --build</code></pre>
+                <button type="button" class="copy-btn" aria-label="Copy Docker Compose commands">Copy</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-num mono">02</div>
+            <div class="step-body">
+              <h3>Create your owner account</h3>
+              <p>Open <code>http://100.64.0.1:8980/app/</code> and register the first account (password minimum: 10 characters). Registration closes automatically afterward. Then open <strong>Settings → Keys</strong> and create a <code>reporter</code> key.</p>
+              <div class="code-box">
+                <pre><code>curl -fsS http://100.64.0.1:8980/api/v1/health</code></pre>
+                <button type="button" class="copy-btn" aria-label="Copy health check command">Copy</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-num mono">03</div>
+            <div class="step-body">
+              <h3>Add any Linux or macOS computer</h3>
+              <p>One stdlib Python file (3.9+). Saves config to <code>~/.config/juice/reporter.json</code> (mode 600) and installs a systemd user unit or LaunchAgent.</p>
+              <div class="code-box">
+                <pre><code>curl -fsS http://100.64.0.1:8980/reporter.py -o ~/.local/bin/juice-reporter &amp;&amp; python3 ~/.local/bin/juice-reporter setup --server http://100.64.0.1:8980 --key juk_YOUR_REPORTER_KEY &amp;&amp; python3 ~/.local/bin/juice-reporter install-service</code></pre>
+                <button type="button" class="copy-btn" aria-label="Copy reporter setup command">Copy</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-num mono">04</div>
+            <div class="step-body">
+              <h3>Install the Mac app</h3>
+              <p>Download <code>Juice-mac.dmg</code>, drag <strong>Juice</strong> to Applications, and on first launch <strong>right-click → Open</strong> (it&rsquo;s ad-hoc signed, not notarised). To sync it to your server, turn on <strong>Settings → General → Juice server</strong> and paste your address and key (stored in the Keychain).</p>
+              <div class="step-links">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/OpenVibes/juice/releases/latest/download/Juice-mac.dmg">Download Juice-mac.dmg</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-num mono">05</div>
+            <div class="step-body">
+              <h3>Install on Android</h3>
+              <p>Download <code>Juice-android.apk</code>, type your server address (nothing is hard-coded), and sign in. Alerts run locally with WorkManager every 15 minutes — or toggle Live mode for 30 s polling — with no push service.</p>
+              <div class="step-links">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/OpenVibes/juice/releases/latest/download/Juice-android.apk">Download Juice-android.apk</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-num mono">06</div>
+            <div class="step-body">
+              <h3>Connect an AI agent (MCP)</h3>
+              <p>Create a <code>read</code> key (or <code>full</code> to allow <code>refresh()</code>) in <strong>Settings → Keys</strong>, then connect Claude Code over streamable HTTP.</p>
+              <div class="code-box">
+                <pre><code>claude mcp add --transport http juice http://100.64.0.1:8980/mcp --header "Authorization: Bearer juk_YOUR_KEY"</code></pre>
+                <button type="button" class="copy-btn" aria-label="Copy MCP add command">Copy</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-label="Frequently asked questions">
+      <div class="container faq-container">
+        <p class="kicker">FAQ</p>
+        <h2 class="section-title">Honest answers before you install.</h2>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do my OAuth tokens or CLI credentials leave my computer?</summary>
+            <p>No. Each reader runs on the machine where the CLI is logged in, reads its credential only at the moment of the check, and calls only that CLI&rsquo;s own usage endpoint (Anthropic or Google) or runs the CLI itself (<code>codex app-server</code>, <code>agy usage</code>). Tokens are never written back, refreshed, logged, or sent to the Juice server. The server stores only percentages, reset times, account emails, and plan names.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if an undocumented usage endpoint changes?</summary>
+            <p>Claude Code and Gemini CLI usage readers call undocumented endpoints, and Codex / Antigravity readers parse CLI output. When a format changes or a token expires, Juice never invents a percent — the glass frosts over with a <code>?</code> badge and says <code>can&rsquo;t read</code>, keeping the last good reading as stale when one exists.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Should I expose port 8980 to the public internet?</summary>
+            <p>No. Juice serves plain HTTP without built-in TLS. Keep it on a private encrypted network like Tailscale or WireGuard (or terminate TLS in front of it on a private address). Inside the app, auth is still enforced: scrypt passwords, hashed tokens, CSRF header checks, and login rate limits.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does macOS warn the first time I open Juice?</summary>
+            <p>The Mac build is ad-hoc signed, not notarised with an Apple Developer ID. First launch: right-click <strong>Juice</strong> → <strong>Open</strong> → <strong>Open</strong>. After that it opens normally, or you can build it yourself with <code>macos/build.sh</code>.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I add a custom CLI or local LLM quota?</summary>
+            <p>Yes. Add a custom provider in the Mac app or <code>~/.config/juice/reporter.json</code> with a shell command that prints a percentage (like <code>37</code> or <code>37%</code>) or JSON (<code>{"left": 37}</code> or <code>{"windows": [...]}</code>), plus your own colours and garnish.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final solid grapefruit band -->
+    <section class="final-band" aria-label="Get Juice">
+      <div class="container final-inner reveal">
+        <h2>Pour yourself a clearer view of every limit.</h2>
+        <div class="final-actions">
+          <a class="btn btn-dark" href="https://github.com/OpenVibes/juice/releases/latest/download/Juice-mac.dmg">Download for Mac</a>
+          <a class="btn btn-dark-outline" href="https://github.com/OpenVibes/juice/releases/latest/download/Juice-android.apk">Android APK</a>
+          <a class="final-link" href="https://github.com/OpenVibes/juice" rel="noopener">Read on GitHub &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.svg" alt="" width="24" height="24">
+        <div>
+          <strong>Juice</strong>
+          <p>MIT licensed. Part of <a href="https://github.com/OpenVibes" rel="noopener">OpenVibes</a>.</p>
+        </div>
+      </div>
+      <p class="footer-legal">
+        Juice is not affiliated with Anthropic, OpenAI, or Google. Claude, Codex, and Gemini are trademarks of their respective owners.
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/OpenVibes/juice" rel="noopener">GitHub</a>
+        <a href="https://github.com/OpenVibes/juice/releases/latest" rel="noopener">Releases</a>
+        <a href="#install">Install</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

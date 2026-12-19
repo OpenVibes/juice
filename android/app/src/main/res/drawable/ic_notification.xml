@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Straw -->
+    <path
+        android:pathData="M13.5,16 L15.5,4.2 L18.5,2.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Tumbler outline -->
+    <path
+        android:pathData="M5.5,6.5 L7.4,19.2 Q7.7,21 9.5,21 L14.5,21 Q16.3,21 16.6,19.2 L18.5,6.5 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.7"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <!-- Juice inside -->
+    <path
+        android:pathData="M7.8,13.5 L8.6,18.8 Q8.8,19.6 9.8,19.6 L14.2,19.6 Q15.2,19.6 15.4,18.8 L16.2,13.5 Z"
+        android:fillColor="#FFFFFF" />
+</vector>
