@@ -1,0 +1,19 @@
+# Juice server. Settings go in server/.env (copy .env.example); the file is optional.
+name: juice
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: juice-api
+    restart: unless-stopped
+    # Listens on JUICE_HOST:JUICE_PORT (0.0.0.0:8980 by default) over plain HTTP. Keep it on a private
+    # network such as Tailscale or WireGuard, and firewall port 8980 from the internet and the LAN.
+    network_mode: host
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - juice_data:/data
+volumes:
+  juice_data:

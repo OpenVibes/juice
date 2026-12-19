@@ -3,7 +3,7 @@
 Every client (web app, Android app, Mac app, `reporter.py`, MCP) follows this file. Changes may only **add optional
 fields**. Times are ISO-8601 UTC strings with `Z` (`2026-12-20T09:30:00Z`); percents are numbers 0–100 (floats ok).
 
-- Base: `http://<server>:8980`. Health: `GET /api/v1/health` → `{"app":"juice","version":"0.1.0","ok":true}` (no auth).
+- Base: `http://<server>:8980`. Health: `GET /api/v1/health` → `{"app":"juice","version":"0.2.0","ok":true}` (no auth).
 - Landing page `/`, web app `/app/`, API docs `/api/docs`, MCP `/mcp`, reporter script `/reporter.py` (no auth).
 - Env prefix `JUICE_` (`JUICE_DATA=/data`, `JUICE_PORT=8980`, `JUICE_HOST=0.0.0.0`, `JUICE_REGISTRATION=closed|open`,
   `JUICE_PUBLIC_URL` optional, `JUICE_TZ` optional).

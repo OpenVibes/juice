@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#120E10" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <title>Juice · Every limit, by the glass.</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: #F4EDEF;
+        background: #120E10;
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      header, main, footer { width: 100%; max-width: 920px; margin: 0 auto; padding: 22px 6vw; }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #261E22;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+      .brand img { width: 32px; height: 32px; border-radius: 8px; }
+      header a.repo { color: #A99BA0; text-decoration: none; font-size: 14px; }
+      header a.repo:hover { color: #F4EDEF; }
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(180px, 240px);
+        gap: 48px;
+        align-items: center;
+        padding-top: clamp(40px, 10vh, 110px);
+        padding-bottom: clamp(40px, 8vh, 90px);
+      }
+      h1 {
+        font-size: clamp(42px, 6.8vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        font-weight: 700;
+        margin: 0 0 22px;
+      }
+      h1 span { color: #FF6F91; }
+      p.lead { color: #B9ABB0; font-size: 18px; margin: 0 0 26px; max-width: 34rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+      a.open {
+        display: inline-block;
+        background: #FF6F91;
+        color: #120E10;
+        padding: 12px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      a.open:hover { background: #FF82A0; }
+      a.open:focus-visible, a.ghost:focus-visible { outline: 2px solid #F4EDEF; outline-offset: 3px; }
+      a.ghost {
+        color: #F4EDEF;
+        padding: 11px 16px;
+        border-radius: 10px;
+        border: 1px solid #352A2F;
+        text-decoration: none;
+        font-size: 15px;
+      }
+      a.ghost:hover { border-color: #6E6266; }
+      .glass-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      .glass-caption { font-size: 13px; color: #6E6266; letter-spacing: 0.02em; }
+      .liquid {
+        transform-box: fill-box;
+        transform-origin: bottom center;
+        animation: fill 4.2s ease-in-out infinite alternate;
+      }
+      @keyframes fill {
+        0% { transform: scaleY(0.32); }
+        100% { transform: scaleY(0.86); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .liquid { animation: none; transform: scaleY(0.72); }
+      }
+      footer { border-top: 1px solid #261E22; color: #6E6266; font-size: 13px; }
+      footer a { color: #A99BA0; text-decoration: none; }
+      footer a:hover { color: #F4EDEF; }
+      code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #F4EDEF; }
+      @media (max-width: 720px) {
+        main { grid-template-columns: 1fr; gap: 36px; text-align: left; }
+        .glass-wrap { order: -1; align-items: flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/icon.png" alt="Juice icon" />
+        Juice
+      </div>
+      <a class="repo" href="https://github.com/OpenVibes/juice">GitHub</a>
+    </header>
+    <main>
+      <div>
+        <h1>Every limit, <span>by the glass.</span></h1>
+        <p class="lead">
+          Gather usage left on Claude Code, Codex, Gemini CLI, Antigravity and custom CLIs across every computer.
+          Self-hosted, calm, and live.
+        </p>
+        <div class="actions">
+          <a class="open" href="/app/">Open the web app</a>
+          <a class="ghost" href="https://github.com/OpenVibes/juice">Source on GitHub</a>
+        </div>
+      </div>
+      <div class="glass-wrap" aria-hidden="true">
+        <svg viewBox="0 0 180 230" width="180" height="230">
+          <defs>
+            <clipPath id="tumbler">
+              <path d="M36 48 L144 48 L130 202 Q129 212 119 212 L61 212 Q51 212 50 202 Z" />
+            </clipPath>
+          </defs>
+          <!-- Straw -->
+          <g transform="rotate(14 102 100)">
+            <rect x="96" y="14" width="11" height="190" rx="5" fill="#FF6F91" />
+            <rect x="96" y="28" width="11" height="10" fill="#F4EDEF" opacity="0.7" />
+            <rect x="96" y="54" width="11" height="10" fill="#F4EDEF" opacity="0.7" />
+            <rect x="96" y="80" width="11" height="10" fill="#F4EDEF" opacity="0.7" />
+          </g>
+          <!-- Glass back -->
+          <path d="M36 48 L144 48 L130 202 Q129 212 119 212 L61 212 Q51 212 50 202 Z"
+                fill="#1D171A" stroke="#3B2F34" stroke-width="2.5" />
+          <!-- Liquid -->
+          <g clip-path="url(#tumbler)">
+            <g class="liquid">
+              <rect x="30" y="56" width="120" height="160" fill="#FF6F91" />
+              <ellipse cx="90" cy="56" rx="60" ry="7" fill="#FF98B0" />
+            </g>
+            <circle cx="72" cy="168" r="3.5" fill="#FFFFFF" opacity="0.35" />
+            <circle cx="105" cy="145" r="2.5" fill="#FFFFFF" opacity="0.3" />
+            <circle cx="88" cy="185" r="2" fill="#FFFFFF" opacity="0.28" />
+          </g>
+          <!-- Rim and specular -->
+          <path d="M36 48 L144 48 L130 202 Q129 212 119 212 L61 212 Q51 212 50 202 Z"
+                fill="none" stroke="#6E6266" stroke-width="2" opacity="0.7" />
+          <path d="M47 62 L57 194" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.16" />
+          <!-- Citrus wheel garnish -->
+          <g transform="translate(42 52) rotate(-22)">
+            <circle r="18" fill="#FFC24B" />
+            <circle r="14" fill="#FF6F91" opacity="0.85" />
+            <circle r="2" fill="#F4EDEF" />
+          </g>
+          <!-- Reflection -->
+          <ellipse cx="90" cy="222" rx="46" ry="4" fill="#FF6F91" opacity="0.18" />
+        </svg>
+        <div class="glass-caption">Live across every computer</div>
+      </div>
+    </main>
+    <footer>
+      Self-hosted. Computers report with <code>/reporter.py</code>.
+      MCP at <code>/mcp</code>. API docs at <a href="/api/docs">/api/docs</a>.
+    </footer>
+  </body>
+</html>
