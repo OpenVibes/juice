@@ -15,6 +15,7 @@ enum Detector {
         case .antigravity:
             var isDir: ObjCBool = false
             let dir = fm.fileExists(atPath: Paths.home + "/.gemini/antigravity-cli", isDirectory: &isDir) && isDir.boolValue
+                || fm.isExecutableFile(atPath: Paths.home + "/.gemini/bin/agy")
             return Detection(installed: p != nil || dir, path: p)
         default:
             return Detection(installed: p != nil, path: p)

@@ -44,7 +44,7 @@ enum Demo {
         gemini.fetchedAt = now.addingTimeInterval(-120)
 
         var agy = ProviderReading()
-        agy.error = "I can't read Antigravity's limits yet. Add a usage command in this provider's settings."
+        agy.error = "agy usage: not signed in (run agy login)"
         agy.needsCommand = true; agy.source = "none"
 
         var local = ProviderReading()

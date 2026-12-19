@@ -51,7 +51,7 @@ Juice only reads what your CLIs already know. It never asks you to paste a key, 
 | **Codex** | Runs `codex app-server` and asks it for the account's rate limits (the 5-hour and weekly windows). If that fails it falls back to the last rate-limit record in `~/.codex/sessions`, shown as stale. |
 | **Claude Code** | 1) Uses the login Claude Code keeps in your Keychain to call Anthropic's usage endpoint (macOS asks once whether Juice may read that item). 2) If that is not possible, starts `claude` in a hidden terminal, opens `/usage` and reads the screen. 3) As a last resort it shows the usage snapshot Claude Code caches in `~/.claude.json`, clearly marked as old. |
 | **Gemini CLI** | Uses the login in `~/.gemini/oauth_creds.json` to ask Google's Code Assist quota endpoint. Each model's quota is one window. |
-| **Antigravity** | There is no way to read it yet. The glass says so and the **Add a usage command…** button opens its settings with the command field ready. |
+| **Antigravity** | Runs `agy usage --json` (Antigravity installs `agy` in `~/.gemini/bin`, which Juice searches). Each model group (Gemini models; Claude & GPT models) gives a weekly and a 5-hour window; a 5-hour window marked `disabled` is left out. |
 | **Custom** | Runs your usage command (see below). |
 
 Any built-in provider can also be given a **usage command**; if one is set it takes over from the built-in reader.

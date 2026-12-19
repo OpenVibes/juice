@@ -11,7 +11,7 @@ enum Readers {
         case .codex: return await CodexReader.read(binary: binary)
         case .claude: return await ClaudeReader.read(binary: binary)
         case .gemini: return await GeminiReader.read()
-        case .antigravity: return AntigravityReader.read()
+        case .antigravity: return await AntigravityReader.read(binary: binary)
         case .custom: return await CustomReader.read(cfg)
         }
     }
@@ -311,9 +311,61 @@ enum GeminiReader {
 // MARK: - Antigravity
 
 enum AntigravityReader {
-    static func read() -> ProviderReading {
-        Readers.errorReading("I can't read Antigravity's limits yet. Add a usage command in this provider's settings.",
-                             source: "none", needsCommand: true)
+    /// `agy usage --json` prints `command.data.groups[].buckets[]`, each with `window` ("weekly" | "5h"),
+    /// `remaining_fraction` (0-1), `reset_time` (ISO) and `disabled` (a 5-hour limit that doesn't apply right now).
+    static func read(binary: String?) async -> ProviderReading {
+        guard let agy = binary else {
+            return Readers.errorReading("agy wasn't found. Set its path in this provider's settings.", source: "agy usage")
+        }
+        let r = await ProcessRunner.run(agy, ["usage", "--json"], input: "", timeout: 30)
+        if let e = r.launchError { return Readers.errorReading("couldn't run agy: \(e)", source: "agy usage") }
+        if r.timedOut { return Readers.errorReading("agy usage took longer than 30 s and was stopped.", source: "agy usage") }
+        guard let json = jsonObject(in: r.stdout) else {
+            let why = (r.stderr + r.stdout).split(separator: "\n").first.map(String.init) ?? "no output"
+            return Readers.errorReading("agy usage didn't return JSON: \(why)", source: "agy usage")
+        }
+        if let status = json["status"] as? String, status != "SUCCESS" {
+            let msg = (json["error"] as? String) ?? (json["response"] as? String) ?? status
+            let lower = msg.lowercased()
+            let hint = lower.contains("login") || lower.contains("sign") ? " (run agy login)" : ""
+            return Readers.errorReading("agy usage: \(msg.prefix(160))\(hint)", source: "agy usage")
+        }
+        let data = (json["command"] as? [String: Any])?["data"] as? [String: Any]
+        let groups = data?["groups"] as? [[String: Any]] ?? []
+        var out = ProviderReading()
+        out.source = "agy usage"
+        for (gi, g) in groups.enumerated() {
+            let group = shortName(g["name"] as? String ?? "Group \(gi + 1)")
+            for (bi, b) in (g["buckets"] as? [[String: Any]] ?? []).enumerated() {
+                if (b["disabled"] as? Bool) == true { continue }
+                guard let left = Readers.number(b["remaining_fraction"]) else { continue }
+                let win = (b["window"] as? String ?? "").lowercased()
+                let minutes: Int? = win == "5h" ? 300 : (win == "weekly" || win == "week" ? 10080 : nil)
+                let title = "\(group) · " + (minutes.map(Readers.windowTitle(minutes:)) ?? (b["name"] as? String ?? win))
+                let id = (b["id"] as? String) ?? "agy-\(gi)-\(bi)"
+                out.windows.append(UsageWindow(id: id, title: title,
+                                               usedPercent: max(0, min(100, (1 - left) * 100)),
+                                               resetsAt: Readers.iso(b["reset_time"] as? String), windowMinutes: minutes))
+            }
+        }
+        if out.windows.isEmpty {
+            return Readers.errorReading("agy usage returned no limits.", source: "agy usage")
+        }
+        out.limitReached = out.windows.contains { $0.usedPercent >= 100 }
+        return out
+    }
+
+    /// "Claude and GPT models" → "Claude & GPT", "Gemini Models" → "Gemini".
+    static func shortName(_ s: String) -> String {
+        var n = s.replacingOccurrences(of: " models", with: "", options: .caseInsensitive)
+        n = n.replacingOccurrences(of: " and ", with: " & ")
+        return n.trimmingCharacters(in: .whitespaces)
+    }
+
+    /// The JSON object in the output, skipping any lines printed before it.
+    static func jsonObject(in text: String) -> [String: Any]? {
+        guard let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"), start < end else { return nil }
+        return (try? JSONSerialization.jsonObject(with: Data(text[start...end].utf8))) as? [String: Any]
     }
 }
 

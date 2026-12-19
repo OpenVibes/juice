@@ -246,7 +246,8 @@ enum BinaryLocator {
     static var commonDirs: [String] {
         let h = Paths.home
         var dirs = ["\(h)/.local/bin", "/opt/homebrew/bin", "/usr/local/bin", "\(h)/.npm-global/bin",
-                    "\(h)/.bun/bin", "\(h)/.opencode/bin", "\(h)/.volta/bin", "\(h)/.cargo/bin"]
+                    "\(h)/.bun/bin", "\(h)/.opencode/bin", "\(h)/.volta/bin", "\(h)/.cargo/bin",
+                    "\(h)/.gemini/bin"]  // Antigravity installs `agy` here
         let nvm = "\(h)/.nvm/versions/node"
         if let vs = try? FileManager.default.contentsOfDirectory(atPath: nvm) {
             for v in vs.sorted(by: >) { dirs.append("\(nvm)/\(v)/bin") }
