@@ -1293,13 +1293,6 @@ code {
   text-underline-offset: 3px;
 }
 
-.footer-legal {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--muted);
-  max-width: 48ch;
-}
-
 .footer-links {
   display: flex;
   gap: 18px;
